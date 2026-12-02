@@ -39,6 +39,7 @@ function kg_pages() {
 			'lead'     => 'Where ideas rise, flow, dive, and shine, through powerful presentations.',
 			'meta'     => 'Presentation design, brand identity and digital design from KG Studios, a specialist agency in Gurgaon serving India and the Middle East.',
 			'children' => array( 'presentation-design', 'brand-identity', 'digital-design' ),
+			'faq'      => array( 8, 4, 5 ),
 		),
 		'presentation-design' => array(
 			'title'    => 'Presentation Design',
@@ -50,7 +51,7 @@ function kg_pages() {
 			'short'    => 'Decks for funding, sales, events and leadership.',
 			'image'    => 'svc-1.jpg',
 			'children' => array(
-				'pitch-and-investor-decks', 'sales-and-marketing-decks', 'event-and-conference-keynotes',
+				'powerpoint-presentation-design', 'pitch-and-investor-decks', 'sales-and-marketing-decks', 'event-and-conference-keynotes',
 				'proposal-and-consulting-decks', 'annual-and-esg-reports', 'presentation-template-creation',
 				'outsourced-presentation-design', 'presentation-design-training', 'dam-and-web-add-ins',
 			),
@@ -183,6 +184,20 @@ function kg_pages() {
 			'related' => array( 'presentation-template-creation', 'outsourced-presentation-design' ),
 			'faq'     => array( 1, 2, 5, 6 ),
 		),
+		'powerpoint-presentation-design' => array(
+			'title'   => 'PowerPoint Design & Redesign',
+			'parent'  => 'presentation-design',
+			'type'    => 'detail',
+			'h1'      => 'PowerPoint design and <span class="gold">redesign</span>',
+			'lead'    => 'We turn cluttered, inconsistent slides into sharp, on-brand, high-impact PowerPoint presentations built to drive decisions.',
+			'short'   => 'We turn cluttered, inconsistent slides into sharp, on-brand PowerPoint presentations.',
+			'image'   => 'design.jpg',
+			'who'     => array( 'Teams with a deck full of text that is hard to follow', 'Presenters who need one consistent, on-brand look', 'Anyone updating an old deck for a new audience' ),
+			'gets'    => array( 'A clear story and slide flow', 'Clean layouts, charts and tables', 'Slides that match your brand identity', 'Editable files in PowerPoint, Google Slides or Keynote' ),
+			'outcome' => 'Slides your audience can follow at a glance.',
+			'related' => array( 'pitch-and-investor-decks', 'presentation-template-creation', 'outsourced-presentation-design' ),
+			'faq'     => array( 8, 2, 3, 5 ),
+		),
 		'brand-identity' => array(
 			'title'   => 'Brand Identity',
 			'parent'  => 'services',
@@ -212,6 +227,35 @@ function kg_pages() {
 			'outcome' => 'A digital presence that is easy to use and easy to act on.',
 			'related' => array( 'brand-identity', 'sales-and-marketing-decks', 'corporate-and-enterprise-teams' ),
 			'faq'     => array( 3, 4, 5, 6 ),
+		),
+
+		'presentation-design-agency-gurgaon' => array(
+			'title'   => 'Presentation Design Agency in Gurgaon',
+			'parent'  => '',
+			'type'    => 'detail',
+			'h1'      => 'Presentation design agency in <span class="gold">Gurgaon</span>',
+			'lead'    => 'KG Studios is a presentation, brand and digital design agency headquartered in Gurgaon (Gurugram), India. We work with teams across Delhi NCR, India and the Middle East.',
+			'short'   => 'A presentation, brand and digital design agency headquartered in Gurgaon.',
+			'image'   => 'about.png',
+			'who'     => array( 'Startups and founders in Gurgaon and Delhi NCR', 'Corporate and enterprise teams', 'Consulting firms and their partners' ),
+			'gets'    => array( 'Pitch decks, sales decks and keynotes', 'PowerPoint templates and brand identity', 'Outsourced design support through NDA-backed workflows', 'A team led by alumni from BCG, KPMG and ZS' ),
+			'outcome' => 'A Gurgaon design team with consulting experience.',
+			'related' => array( 'presentation-design', 'pitch-and-investor-decks', 'consulting-firms' ),
+			'faq'     => array( 8, 4, 5, 6 ),
+		),
+		'presentation-design-middle-east' => array(
+			'title'   => 'Presentation Design for the Middle East',
+			'parent'  => '',
+			'type'    => 'detail',
+			'h1'      => 'Presentation design for the <span class="gold">Middle East</span>',
+			'lead'    => 'KG Studios designs presentations, brands and digital experiences for teams in the Middle East, working from our studio in Gurgaon, India.',
+			'short'   => 'Presentations, brands and digital design for teams in the Middle East.',
+			'image'   => 'hero-3.jpg',
+			'who'     => array( 'Corporate and enterprise teams in the UAE and the Middle East', 'Founders preparing to raise funding', 'Consulting firms serving regional clients' ),
+			'gets'    => array( 'Marketing and sales presentations', 'Keynotes and conference decks', 'Template systems for the whole team', 'Brand identity and digital design' ),
+			'outcome' => 'Clear, on-brand decks for regional audiences.',
+			'related' => array( 'corporate-and-enterprise-teams', 'sales-and-marketing-decks', 'brand-identity' ),
+			'faq'     => array( 9, 1, 5, 6 ),
 		),
 
 		/* ---- Who we serve ---- */
@@ -297,6 +341,8 @@ function kg_faq() {
 		5 => array( 'How is pricing decided?', 'It depends on scope: the number of slides, the amount of content work and any motion. Send us your brief and we will come back with a quote.' ),
 		6 => array( 'How do I get started?', 'Fill in the short form on the contact page. Tell us who you are and what you need, and we will take it from there.' ),
 		7 => array( 'Do you offer motion and animation?', 'Yes. We use motion and narrative flow to guide attention in high-stakes rooms.' ),
+		8 => array( 'What does a presentation design agency do?', 'It turns your content into clear, on-brand slides: story structure, layout, charts, templates and motion. At KG Studios that covers pitch decks, sales and consulting decks, keynotes, ESG reports and PowerPoint templates.' ),
+		9 => array( 'Do you work with clients outside India?', 'Yes. We are headquartered in Gurgaon, India, and work with startups, corporates and consulting firms across India and the Middle East.' ),
 	);
 }
 
