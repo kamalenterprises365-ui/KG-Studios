@@ -360,7 +360,7 @@ function kg_process() {
 /** Primary and footer menu trees: slug => child slugs. */
 function kg_menu_tree( $which ) {
 	if ( 'footer' === $which ) {
-		return array( 'services' => array(), 'work' => array(), 'process' => array(), 'pricing' => array(), 'faq' => array(), 'about' => array(), 'contact' => array(), 'sitemap' => array() );
+		return array( 'services' => array(), 'work' => array(), 'process' => array(), 'pricing' => array(), 'faq' => array(), 'about' => array(), 'contact' => array(), 'powerpoint-presentation-design' => array(), 'presentation-design-agency-gurgaon' => array(), 'presentation-design-middle-east' => array(), 'sitemap' => array() );
 	}
 	return array(
 		'services'     => array( 'presentation-design', 'brand-identity', 'digital-design' ),

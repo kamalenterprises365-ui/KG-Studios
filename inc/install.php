@@ -48,6 +48,8 @@ function kg_install() {
 
 	kg_install_menu( 'primary', 'KG Primary', kg_menu_tree( 'primary' ), $ids );
 	kg_install_menu( 'footer', 'KG Footer', kg_menu_tree( 'footer' ), $ids );
+	// Pages added after the first install: append to an existing menu once, never re-add what the owner removed.
+	kg_append_menu( 'footer', array( 'powerpoint-presentation-design', 'presentation-design-agency-gurgaon', 'presentation-design-middle-east' ), $ids );
 
 	// Author archives are redirected home (inc/seo.php); tell Yoast so its sitemap stops listing them.
 	$titles = get_option( 'wpseo_titles' );
@@ -90,4 +92,34 @@ function kg_install_menu( $location, $name, array $tree, array $ids ) {
 	}
 	$locations[ $location ] = $menu_id;
 	set_theme_mod( 'nav_menu_locations', $locations );
+}
+
+/** Adds pages to the menu at a location once each. A page the owner later removes from the menu stays removed. */
+function kg_append_menu( $location, array $slugs, array $ids ) {
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	$menu_id   = $locations[ $location ] ?? 0;
+	if ( ! $menu_id ) {
+		return;
+	}
+	$seen    = (array) get_option( 'kg_menu_seen', array() );
+	$in_menu = array();
+	foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
+		$in_menu[] = (int) $item->object_id;
+	}
+	foreach ( $slugs as $slug ) {
+		$key = $location . ':' . $slug;
+		if ( in_array( $key, $seen, true ) || empty( $ids[ $slug ] ) ) {
+			continue;
+		}
+		if ( ! in_array( (int) $ids[ $slug ], $in_menu, true ) ) {
+			wp_update_nav_menu_item( $menu_id, 0, array(
+				'menu-item-object-id' => $ids[ $slug ],
+				'menu-item-object'    => 'page',
+				'menu-item-type'      => 'post_type',
+				'menu-item-status'    => 'publish',
+			) );
+		}
+		$seen[] = $key;
+	}
+	update_option( 'kg_menu_seen', array_values( array_unique( $seen ) ), false );
 }

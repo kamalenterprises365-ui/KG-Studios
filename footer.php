@@ -23,7 +23,6 @@ $wa = preg_replace( '/\D/', '', (string) kg_opt( 'whatsapp' ) );
 				<li><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', kg_opt( 'phone' ) ) ); ?>"><?php echo esc_html( kg_opt( 'phone' ) ); ?></a></li>
 			<?php endif; ?>
 			<li><a href="<?php echo esc_url( kg_page_url( 'presentation-design-agency-gurgaon' ) ); ?>"><?php echo esc_html( kg_opt( 'address' ) ); ?></a></li>
-			<li><a href="<?php echo esc_url( kg_page_url( 'presentation-design-middle-east' ) ); ?>"><?php esc_html_e( 'Serving the Middle East', 'kgstudios' ); ?></a></li>
 		</ul>
 		<div class="site-footer__links">
 			<?php
