@@ -7,26 +7,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d8a53e">
+<meta name="theme-color" content="#14283f">
 <link rel="icon" href="<?php echo kg_img( 'favicon.png' ); ?>">
-<script>
-(function (d) {
-	d.classList.add('js');
-	try {
-		if (localStorage.getItem('kg_reduce') === '1') d.classList.add('reduce-motion');
-		if (sessionStorage.getItem('kg_seen')) d.classList.add('seen'); else sessionStorage.setItem('kg_seen', '1');
-	} catch (e) {}
-})(document.documentElement);
-</script>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip" href="#main"><?php esc_html_e( 'Skip to content', 'kgstudios' ); ?></a>
-<div class="curtain" aria-hidden="true"><img src="<?php echo kg_img( 'logo.svg' ); ?>" alt="" width="160" height="50"></div>
-<div class="cursor" aria-hidden="true"><span></span></div>
 
-<header class="site-header" data-header data-ink="light">
+<header class="site-header">
 	<div class="site-header__in">
 		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php bloginfo( 'name' ); ?>">
 			<?php if ( has_custom_logo() ) { the_custom_logo(); } else { echo kg_logo(); } ?>

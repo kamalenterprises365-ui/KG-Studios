@@ -3,26 +3,6 @@
 	'use strict';
 	const $ = (s, r = document) => r.querySelector(s);
 	const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
-	const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-	/* Header: stuck state, hide on scroll down, scroll progress */
-	const header = $('[data-header]');
-	const bar = $('.progress i');
-	let lastY = 0, ticking = false;
-	const onScroll = () => {
-		const y = scrollY;
-		const max = document.documentElement.scrollHeight - innerHeight;
-		if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-		if (header) {
-						const open = $('.nav.is-open');
-			header.classList.toggle('is-hidden', y > lastY && y > 400 && !open);
-		}
-		lastY = y;
-		ticking = false;
-	};
-	addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-	onScroll();
 
 	/* Mobile menu */
 	const burger = $('.burger');
@@ -30,35 +10,11 @@
 	if (burger && nav) {
 		const set = (open) => {
 			nav.classList.toggle('is-open', open);
-			if (header) header.classList.toggle('is-open', open);
 			burger.setAttribute('aria-expanded', String(open));
-			document.body.style.overflow = open ? 'hidden' : '';
 		};
 		burger.addEventListener('click', () => set(!nav.classList.contains('is-open')));
 		nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
 		addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-	}
-
-	/* Scroll reveal */
-	const reveals = $$('[data-reveal]');
-	if ('IntersectionObserver' in window && !reduce) {
-		const io = new IntersectionObserver((entries) => {
-			entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-		}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-		reveals.forEach((el) => io.observe(el));
-	} else {
-		reveals.forEach((el) => el.classList.add('is-in'));
-	}
-
-	/* Magnetic buttons (pointer devices only) */
-	if (fine && !reduce) {
-		$$('.magnet').forEach((el) => {
-			el.addEventListener('pointermove', (e) => {
-				const r = el.getBoundingClientRect();
-				el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-			});
-			el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-		});
 	}
 
 	/* Before / after sliders */
@@ -67,58 +23,40 @@
 		const set = () => fig.style.setProperty('--pos', range.value + '%');
 		range.addEventListener('input', set);
 		set();
-		if (!reduce && 'IntersectionObserver' in window) {
-			// Nudge the handle once when it scrolls into view to hint it is draggable.
-			const io = new IntersectionObserver(([en]) => {
-				if (!en.isIntersecting) return;
-				io.disconnect();
-				const t0 = performance.now();
-				const step = (t) => {
-					const p = Math.min((t - t0) / 1600, 1);
-					range.value = 50 + Math.sin(p * Math.PI * 2) * 22 * (1 - p);
-					set();
-					if (p < 1) requestAnimationFrame(step); else { range.value = 50; set(); }
-				};
-				requestAnimationFrame(step);
-			}, { threshold: 0.7 });
-			io.observe(fig);
-		}
 	});
 
-	/* Testimonials slider */
-	$$('[data-slider]').forEach((sl) => {
-		const track = $('.slider__track', sl);
-		const dots = $$('.slider__dots button', sl);
-		let i = 0;
-		const go = (n) => {
-			i = (n + dots.length) % dots.length;
-			track.style.transform = `translateX(${-i * 100}%)`;
-			dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+	/* Quote calculator: indicative range from the per-slide rates set in the Customizer */
+	const K = window.KG || {};
+	$$('[data-calc]').forEach((box) => {
+		const range = $('[data-calc-slides]', box);
+		const num = $('[data-calc-n]', box);
+		const out = $('[data-calc-range]', box);
+		const cta = $('[data-calc-cta]', box);
+		const fmt = (v) => new Intl.NumberFormat('en-IN').format(v);
+		const update = () => {
+			const s = +range.value;
+			num.textContent = s;
+			out.textContent = `${K.currency || ''}${fmt(s * K.rateLow)} – ${K.currency || ''}${fmt(s * K.rateHigh)}`;
+			const u = new URL(cta.href);
+			u.searchParams.set('slides', s);
+			u.hash = 'contact';
+			cta.href = u.toString();
 		};
-		dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
-		let x0 = null;
-		sl.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-		sl.addEventListener('pointerup', (e) => {
-			if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(i + (e.clientX < x0 ? 1 : -1));
-			x0 = null;
-		});
+		range.addEventListener('input', update);
+		update();
 	});
 
-	/* Multi-step lead form */
-	$$('[data-steps]').forEach((form) => {
-		const steps = $$('.lead__step', form);
-		const pips = $$('.lead__progress i', form);
-		let cur = 0;
-		const show = (n) => {
-			cur = n;
-			steps.forEach((s, k) => s.classList.toggle('is-active', k === n));
-			pips.forEach((p, k) => p.classList.toggle('is-done', k <= n));
+	/* Cookie consent (Google Consent Mode v2). Analytics stays denied until accepted. */
+	const banner = $('.consent');
+	if (banner) {
+		const stored = () => { try { return localStorage.getItem('kg_consent'); } catch (e) { return null; } };
+		const choose = (v) => {
+			try { localStorage.setItem('kg_consent', v); } catch (e) { /* storage blocked: choice lasts this page only */ }
+			if (window.gtag) window.gtag('consent', 'update', { analytics_storage: v });
+			banner.hidden = true;
 		};
-		form.addEventListener('click', (e) => {
-			if (e.target.closest('[data-next]') && cur < steps.length - 1) show(cur + 1);
-			if (e.target.closest('[data-prev]') && cur > 0) show(cur - 1);
-		});
-		// A status note after submit means the user already reached the last step; show it there.
-		show($('.lead__note', form) ? steps.length - 1 : 0);
-	});
+		if (!stored()) banner.hidden = false;
+		$$('[data-consent]').forEach((b) => b.addEventListener('click', () => choose(b.dataset.consent)));
+		$$('[data-consent-open]').forEach((b) => b.addEventListener('click', () => { banner.hidden = false; }));
+	}
 })();

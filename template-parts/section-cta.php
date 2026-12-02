@@ -10,7 +10,7 @@ $wa = preg_replace( '/\D/', '', (string) kg_opt( 'whatsapp' ) );
 ?>
 <section class="section cta f-<?php echo esc_attr( $a['field'] ); ?>" id="contact-us">
 	<div class="wrap cta__grid">
-		<div data-reveal="left">
+		<div>
 			<h2><?php esc_html_e( "Let's Work Together", 'kgstudios' ); ?></h2>
 			<p class="statement"><?php esc_html_e( "Tell us who you are and what you need. We’ll do the rest.", 'kgstudios' ); ?></p>
 			<ul class="contact-list">
@@ -27,7 +27,7 @@ $wa = preg_replace( '/\D/', '', (string) kg_opt( 'whatsapp' ) );
 				</p>
 			<?php endif; ?>
 		</div>
-		<div class="cta__form" data-reveal="right" id="contact">
+		<div class="cta__form" id="contact">
 			<?php kg_lead_form( 'lead-' . wp_unique_id() ); ?>
 		</div>
 	</div>

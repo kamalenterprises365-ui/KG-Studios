@@ -35,7 +35,7 @@ if ( 'hub' === $d['type'] ) {
 ?>
 <section class="section f-paper">
 	<div class="wrap split">
-		<div class="split__text" data-reveal="left">
+		<div class="split__text">
 			<?php if ( ! empty( $d['who'] ) ) : ?>
 				<h3 class="mini"><?php esc_html_e( 'Who it is for', 'kgstudios' ); ?></h3>
 				<ul class="ticks"><?php foreach ( $d['who'] as $l ) : ?><li><?php echo esc_html( $l ); ?></li><?php endforeach; ?></ul>
@@ -44,10 +44,10 @@ if ( 'hub' === $d['type'] ) {
 				<h3 class="mini"><?php esc_html_e( 'What you get', 'kgstudios' ); ?></h3>
 				<ul class="ticks"><?php foreach ( $d['gets'] as $l ) : ?><li><?php echo esc_html( $l ); ?></li><?php endforeach; ?></ul>
 			<?php endif; ?>
-			<p class="split__cta"><a class="btn magnet" href="<?php echo esc_url( kg_page_url( 'contact' ) ); ?>"><?php esc_html_e( 'Get a quote', 'kgstudios' ); ?></a></p>
+			<p class="split__cta"><a class="btn" href="<?php echo esc_url( kg_page_url( 'contact' ) ); ?>"><?php esc_html_e( 'Get a quote', 'kgstudios' ); ?></a></p>
 		</div>
 		<?php if ( ! empty( $d['image'] ) ) : ?>
-			<div class="split__img" data-reveal="right"><img src="<?php echo kg_img( $d['image'] ); ?>" alt="<?php echo esc_attr( $d['title'] ); ?>" loading="lazy" width="900" height="600"></div>
+			<div class="split__img"><img src="<?php echo kg_img( $d['image'] ); ?>" alt="<?php echo esc_attr( $d['title'] ); ?>" loading="lazy" width="900" height="600"></div>
 		<?php endif; ?>
 	</div>
 </section>
@@ -55,7 +55,7 @@ if ( 'hub' === $d['type'] ) {
 <?php if ( ! empty( $d['outcome'] ) ) : ?>
 	<section class="outcome f-teal">
 		<div class="wrap">
-			<p class="outcome__q" data-reveal="up"><?php echo esc_html( $d['outcome'] ); ?></p>
+			<p class="outcome__q"><?php echo esc_html( $d['outcome'] ); ?></p>
 		</div>
 	</section>
 <?php endif; ?>

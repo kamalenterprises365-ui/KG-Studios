@@ -125,7 +125,7 @@ function kg_lead_form( $id = 'lead' ) {
 		return;
 	}
 	?>
-	<form class="lead" id="<?php echo esc_attr( $id ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-steps>
+	<form class="lead" id="<?php echo esc_attr( $id ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<input type="hidden" name="action" value="kg_lead">
 		<div class="lead__hp" aria-hidden="true"><label>Website <input type="text" name="kg_website" tabindex="-1" autocomplete="off"></label></div>
 
@@ -133,46 +133,21 @@ function kg_lead_form( $id = 'lead' ) {
 			<p class="lead__note lead__note--<?php echo esc_attr( $notes[ $status ][0] ); ?>" role="status"><?php echo esc_html( $notes[ $status ][1] ); ?></p>
 		<?php endif; ?>
 
-		<div class="lead__progress" aria-hidden="true"><i></i><i></i><i></i></div>
-
-		<fieldset class="lead__step is-active" data-step="1">
-			<legend><?php esc_html_e( 'I am a..', 'kgstudios' ); ?></legend>
-			<div class="chips">
-				<?php foreach ( $types as $i => $t ) : ?>
-					<label class="chip"><input type="radio" name="kg_type" value="<?php echo esc_attr( $t ); ?>" <?php checked( 0, $i ); ?>><span><?php echo esc_html( $t ); ?></span></label>
-				<?php endforeach; ?>
-			</div>
-			<button type="button" class="btn" data-next><?php esc_html_e( 'Next', 'kgstudios' ); ?></button>
-		</fieldset>
-
-		<fieldset class="lead__step" data-step="2">
-			<legend><?php esc_html_e( 'I need help with...', 'kgstudios' ); ?></legend>
-			<div class="chips">
-				<?php foreach ( $services as $i => $s ) : ?>
-					<label class="chip"><input type="radio" name="kg_service" value="<?php echo esc_attr( $s ); ?>" <?php checked( 0, $i ); ?>><span><?php echo esc_html( $s ); ?></span></label>
-				<?php endforeach; ?>
-			</div>
-			<div class="lead__nav">
-				<button type="button" class="btn btn--ghost" data-prev><?php esc_html_e( 'Back', 'kgstudios' ); ?></button>
-				<button type="button" class="btn" data-next><?php esc_html_e( 'Next', 'kgstudios' ); ?></button>
-			</div>
-		</fieldset>
-
-		<fieldset class="lead__step" data-step="3">
-			<legend><?php esc_html_e( 'Tell us about you', 'kgstudios' ); ?></legend>
-			<div class="lead__grid">
-				<label class="field"><span><?php esc_html_e( 'Full Name', 'kgstudios' ); ?></span><input type="text" name="kg_name" required autocomplete="name"></label>
-				<label class="field"><span><?php esc_html_e( 'Email', 'kgstudios' ); ?></span><input type="email" name="kg_email" required autocomplete="email"></label>
-				<label class="field"><span><?php esc_html_e( 'Phone (Optional)', 'kgstudios' ); ?></span><input type="tel" name="kg_phone" autocomplete="tel"></label>
-				<label class="field"><span><?php esc_html_e( 'Company / Role', 'kgstudios' ); ?></span><input type="text" name="kg_company" autocomplete="organization"></label>
-			</div>
-			<label class="field"><span><?php esc_html_e( 'Tell us about your project', 'kgstudios' ); ?></span><textarea name="kg_message" rows="4"><?php echo esc_textarea( $prefill ); ?></textarea></label>
-			<label class="field"><span><?php esc_html_e( 'Link to your files (Drive, Dropbox, WeTransfer), optional', 'kgstudios' ); ?></span><input type="url" name="kg_link" placeholder="https://" autocomplete="off"></label>
-			<div class="lead__nav">
-				<button type="button" class="btn btn--ghost" data-prev><?php esc_html_e( 'Back', 'kgstudios' ); ?></button>
-				<button type="submit" class="btn"><?php esc_html_e( "Let's Talk", 'kgstudios' ); ?></button>
-			</div>
-		</fieldset>
+		<div class="lead__grid">
+			<label class="field"><span><?php esc_html_e( 'Full Name', 'kgstudios' ); ?></span><input type="text" name="kg_name" required autocomplete="name"></label>
+			<label class="field"><span><?php esc_html_e( 'Email', 'kgstudios' ); ?></span><input type="email" name="kg_email" required autocomplete="email"></label>
+			<label class="field"><span><?php esc_html_e( 'Phone (Optional)', 'kgstudios' ); ?></span><input type="tel" name="kg_phone" autocomplete="tel"></label>
+			<label class="field"><span><?php esc_html_e( 'Company / Role', 'kgstudios' ); ?></span><input type="text" name="kg_company" autocomplete="organization"></label>
+			<label class="field"><span><?php esc_html_e( 'I am a', 'kgstudios' ); ?></span>
+				<select name="kg_type"><?php foreach ( $types as $t ) : ?><option value="<?php echo esc_attr( $t ); ?>"><?php echo esc_html( $t ); ?></option><?php endforeach; ?></select>
+			</label>
+			<label class="field"><span><?php esc_html_e( 'I need help with', 'kgstudios' ); ?></span>
+				<select name="kg_service"><?php foreach ( $services as $sv ) : ?><option value="<?php echo esc_attr( $sv ); ?>"><?php echo esc_html( $sv ); ?></option><?php endforeach; ?></select>
+			</label>
+		</div>
+		<label class="field"><span><?php esc_html_e( 'Tell us about your project', 'kgstudios' ); ?></span><textarea name="kg_message" rows="4"><?php echo esc_textarea( $prefill ); ?></textarea></label>
+		<label class="field"><span><?php esc_html_e( 'Link to your files (Drive, Dropbox, WeTransfer), optional', 'kgstudios' ); ?></span><input type="url" name="kg_link" placeholder="https://" autocomplete="off"></label>
+		<button type="submit" class="btn"><?php esc_html_e( 'Send enquiry', 'kgstudios' ); ?></button>
 	</form>
 	<?php
 }

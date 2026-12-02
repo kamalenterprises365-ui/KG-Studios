@@ -21,16 +21,14 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style(
 		'kg-fonts',
-		'https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;600&display=swap',
+		'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap',
 		array(),
 		null
 	);
 	wp_enqueue_style( 'kg-main', get_template_directory_uri() . '/assets/css/main.css', array( 'kg-fonts' ), KG_VERSION );
-	wp_enqueue_style( 'kg-motion', get_template_directory_uri() . '/assets/css/motion.css', array( 'kg-main' ), KG_VERSION );
 	$defer = array( 'strategy' => 'defer', 'in_footer' => true );
 	wp_enqueue_script( 'kg-main', get_template_directory_uri() . '/assets/js/main.js', array(), KG_VERSION, $defer );
-	wp_enqueue_script( 'kg-motion', get_template_directory_uri() . '/assets/js/motion.js', array( 'kg-main' ), KG_VERSION, $defer );
-	wp_localize_script( 'kg-motion', 'KG', array(
+	wp_localize_script( 'kg-main', 'KG', array(
 		'rateLow'  => (int) kg_opt( 'rate_low' ),
 		'rateHigh' => (int) kg_opt( 'rate_high' ),
 		'currency' => kg_opt( 'currency' ),
@@ -62,8 +60,8 @@ function kg_img( $file ) {
 }
 
 /**
- * The original KG Studios logo, inline and unchanged (white letters, gold mark). It always sits on an
- * ink tile (.brand), so it keeps its real colours on every chapter.
+ * The original KG Studios logo, inline and unchanged (white letters, gold mark). It always sits on a
+ * navy background (header and footer).
  */
 function kg_logo( $class = '' ) {
 	static $svg = null;

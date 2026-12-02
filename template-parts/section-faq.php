@@ -13,8 +13,8 @@ if ( $a['items'] ) {
 ?>
 <section class="section f-<?php echo esc_attr( $a['field'] ); ?>" id="faq-list">
 	<div class="wrap split-head">
-		<h2 class="split-head__h" data-reveal="up"><?php esc_html_e( 'Questions, answered', 'kgstudios' ); ?></h2>
-		<div class="faq" data-reveal="up">
+		<h2 class="split-head__h"><?php esc_html_e( 'Questions, answered', 'kgstudios' ); ?></h2>
+		<div class="faq">
 			<?php foreach ( $faq as $qa ) : ?>
 				<details class="faq__item" name="faq">
 					<summary><?php echo esc_html( $qa[0] ); ?></summary>

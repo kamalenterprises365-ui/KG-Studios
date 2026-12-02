@@ -10,7 +10,7 @@ $q = isset( $args['query'] ) ? $args['query'] : $GLOBALS['wp_query'];
 <?php if ( $q->have_posts() ) : ?>
 	<div class="cards">
 		<?php while ( $q->have_posts() ) : $q->the_post(); ?>
-			<article <?php post_class( 'card' ); ?> data-reveal="up">
+			<article <?php post_class( 'card' ); ?>>
 				<?php if ( has_post_thumbnail() ) : ?>
 					<a class="card__img" href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'large', array( 'loading' => 'lazy' ) ); ?></a>
 				<?php endif; ?>

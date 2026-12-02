@@ -14,7 +14,7 @@ foreach ( $ids as $id ) {
 	$trail[] = array( get_the_title( $id ), get_permalink( $id ) );
 }
 ?>
-<nav class="crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'kgstudios' ); ?>" data-reveal>
+<nav class="crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'kgstudios' ); ?>">
 	<?php foreach ( $trail as $i => $c ) : ?>
 		<a href="<?php echo esc_url( $c[1] ); ?>"><?php echo esc_html( $c[0] ); ?></a><span aria-hidden="true">/</span>
 	<?php endforeach; ?>

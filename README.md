@@ -2,7 +2,7 @@
 
 Custom theme for [kgstudios.io](https://kgstudios.io/). No page builder, no plugins required, no JS libraries.
 
-**Design: colour chapters.** Every section is a full-bleed field in one flat brand colour (gold, ink, paper, teal), like slides in a deck. League Spartan + Figtree, square corners, no rules, gradients or resting shadows. Field classes: `f-gold`, `f-ink`, `f-paper`, `f-teal`; components read the roles those set (`--bg --fg --soft --tile --accent --on`), so neighbouring sections should always use different fields.
+**Design: plain and professional.** Navy and white with one blue for links and buttons, Figtree throughout, light grey bands to separate sections (sections alternate white and grey in page order; the contact block and footer are navy). No effects beyond hover states.
 
 ## Install
 Repo root is the theme folder. Install it (zip, or WP Pusher) as `wp-content/themes/KG-Studios`, then activate. Test on staging first.
@@ -17,7 +17,7 @@ Services (Presentation Design with 9 sub-pages, Brand Identity, Digital Design),
 - `inc/post-types.php`: **Case studies** post type (client, service, result, before/after images). They appear on the Work page.
 - `inc/contact-form.php`: multi-step lead form. Saves each enquiry under **Leads**, emails it, then redirects to the Thank you page.
 - `inc/seo.php`: JSON-LD (Organization, Service, FAQ, Breadcrumb), description and social tags when no SEO plugin is active, `noindex` on the thank-you page, author archives redirected.
-- `assets/css/main.css` (base) and `assets/css/motion.css` (3D, scroll scene, game, paper sections); `assets/js/main.js` (reveals, sliders, form) and `assets/js/motion.js` (3D hero, scene, cursor, game, calculator, consent).
+- `assets/css/main.css` (all styles); `assets/js/main.js` (mobile menu, before/after sliders, quote calculator, cookie consent).
 
 ## Settings (Appearance → Customize)
 - *KG Studios contact & social*: email, phone, WhatsApp (shows a chat button), booking link (shows a "Book a call" button), address, social URLs.
@@ -31,7 +31,6 @@ Services (Presentation Design with 9 sub-pages, Brand Identity, Digital Design),
 ## Notes
 - Analytics: GA4 and Search Console tags are in `inc/setup.php` with Consent Mode v2 and a cookie banner. Do not also run Site Kit's tag.
 - Footer legal links (Privacy, Terms, Cookie policy, Confidentiality, Accessibility) appear when pages with those slugs exist.
-- Motion respects `prefers-reduced-motion`, and there is a "Reduce motion" switch in the footer.
 - Mail uses `wp_mail()`. Install an SMTP plugin for reliable delivery.
 - Checks (staging, WP-CLI): `wp eval-file wp-content/themes/KG-Studios/tests/contact-form.php` and `.../tests/pages-data.php`.
 - Roadmap and sitemap rationale: `docs/REVAMP-PLAN.md`.

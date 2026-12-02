@@ -94,7 +94,7 @@ add_action( 'save_post_kg_case', function ( $post_id ) {
  */
 function kg_ba_figure( $before, $after, $delay = 0 ) {
 	?>
-	<figure class="ba" data-ba data-reveal="up" style="--d:<?php echo esc_attr( $delay ); ?>s">
+	<figure class="ba" data-ba>
 		<img class="ba__after" src="<?php echo esc_url( $after ); ?>" alt="<?php esc_attr_e( 'After: redesigned slide', 'kgstudios' ); ?>" loading="lazy" width="800" height="450" draggable="false">
 		<img class="ba__before" src="<?php echo esc_url( $before ); ?>" alt="<?php esc_attr_e( 'Before: original slide', 'kgstudios' ); ?>" loading="lazy" width="800" height="450" draggable="false">
 		<span class="ba__tag ba__tag--l"><?php esc_html_e( 'Before', 'kgstudios' ); ?></span>

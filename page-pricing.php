@@ -17,7 +17,7 @@ $models = array(
 	<div class="wrap">
 		<div class="cards">
 			<?php foreach ( $models as $i => $m ) : ?>
-				<a class="card" href="<?php echo esc_url( kg_slug_url( $m[2] ) ); ?>" data-reveal="up" style="--d:<?php echo esc_attr( $i * 0.08 ); ?>s">
+				<a class="card" href="<?php echo esc_url( kg_slug_url( $m[2] ) ); ?>">
 					<div class="card__body">
 						<h3><?php echo esc_html( $m[0] ); ?></h3>
 						<p><?php echo esc_html( $m[1] ); ?></p>
